@@ -1,3 +1,26 @@
 modules = ["c-clang14"]
 [agent]
 expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Railway Reservation System"
+
+[[workflows.workflow]]
+name = "Railway Reservation System"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "gcc railway_reservation.c -o railway_reservation && ./railway_reservation"
+
+[workflows.workflow.metadata]
+outputType = "console"
