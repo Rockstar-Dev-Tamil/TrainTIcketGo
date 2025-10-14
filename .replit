@@ -1,4 +1,4 @@
-modules = ["c-clang14"]
+modules = ["c-clang14", "nodejs-20"]
 [agent]
 expertMode = true
 
@@ -12,15 +12,31 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "Railway Reservation System"
+args = "Railway Reservation App"
 
 [[workflows.workflow]]
-name = "Railway Reservation System"
+name = "Railway Reservation App"
 author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "gcc railway_reservation.c -o railway_reservation && ./railway_reservation"
+args = "npm run dev"
+waitForPort = 5000
 
 [workflows.workflow.metadata]
-outputType = "console"
+outputType = "webview"
+
+[nix]
+channel = "stable-25_05"
+
+[[ports]]
+localPort = 3000
+externalPort = 3000
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 38169
+externalPort = 3001

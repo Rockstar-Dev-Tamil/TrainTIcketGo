@@ -1,58 +1,109 @@
 # Railway Reservation System - Project Documentation
 
 ## Overview
-A console-based railway reservation system implemented in C, demonstrating core Data Structures and Algorithms (DSA) concepts. The system provides train booking, cancellation, and management functionality through a menu-driven interface.
+A modern web-based railway reservation system with a graphical user interface, demonstrating core Data Structures and Algorithms (DSA) concepts. Built with React frontend and Node.js/Express backend, featuring real-time booking, cancellation, and search functionality.
 
 **Created:** October 14, 2025  
-**Language:** C  
-**Compiler:** Clang 14
+**Updated:** October 14, 2025  
+**Stack:** React + Node.js/Express (Fullstack JavaScript)
 
 ## Project Architecture
 
-### Core Components
+### Backend (Node.js/Express)
 1. **Data Structures**
-   - `Train` structure: Stores train information (number, name, route, seats, fare)
-   - `Booking` structure: Node in linked list for reservations
-   - Train array: Static array of 5 pre-configured trains
-   - Booking linked list: Dynamic linked list for managing reservations
+   - `BookingNode` class: Linked list node with booking data
+   - `LinkedList` class: Complete linked list implementation
+   - Train array: Static array of train objects
+   - Seat tracking: 2D array for seat occupancy per train
 
-2. **Key Features**
-   - Train display with availability
-   - Ticket booking with auto-seat allocation
-   - Booking cancellation with memory cleanup
-   - View all bookings (linked list traversal)
-   - PNR-based search functionality
+2. **API Endpoints**
+   - `GET /api/trains` - Retrieve all trains
+   - `GET /api/bookings` - Get all bookings (linked list traversal)
+   - `GET /api/bookings/:pnr` - Search booking (linear search)
+   - `POST /api/book` - Create booking (linked list insertion)
+   - `DELETE /api/bookings/:pnr` - Cancel booking (linked list deletion)
+   - `GET /api/seats/:trainNumber` - Get seat availability
+
+### Frontend (React)
+1. **Components**
+   - Main App component with tab-based navigation
+   - Train display grid with real-time availability
+   - Booking form with train selection
+   - Bookings table with cancel functionality
+   - PNR search with detailed booking view
+
+2. **Features**
+   - Responsive design with modern UI
+   - Real-time state management
+   - Form validation and error handling
+   - Success/error message notifications
 
 ### DSA Implementations
-- **Arrays**: Train data storage
-- **Structures**: Custom data types for Train and Booking
-- **Linked Lists**: Dynamic booking management
-- **Linear Search**: Train and booking lookup
-- **Dynamic Memory**: malloc/free for booking nodes
+- **Linked Lists**: Custom implementation for dynamic booking management
+  - Insert at end
+  - Delete by PNR
+  - Linear search
+  - Traversal to array conversion
+- **Arrays**: Train storage and seat tracking matrices
+- **Linear Search**: Finding trains and bookings
+- **Dynamic Operations**: Node creation/deletion with proper memory management
 
 ## Recent Changes
-- **Oct 14, 2025**: Initial implementation created
-  - Set up C development environment with Clang
-  - Implemented core reservation system
-  - Added 5 sample trains with different routes
-  - Created menu-driven console interface
+- **Oct 14, 2025**: Converted from C to web-based application
+  - Migrated from console-based C to React + Node.js
+  - Implemented custom LinkedList class in JavaScript
+  - Created modern web UI with React
+  - Set up Express backend with RESTful API
+  - Added real-time seat tracking and booking management
+  - Configured Vite for React development
+  - Set up concurrent server/client workflow
 
 ## File Structure
 ```
 /
-├── railway_reservation.c    # Main program file
-├── README.md               # User documentation
-├── replit.md              # Project documentation
-└── .gitignore             # C build artifacts
+├── server.js              # Express backend with DSA logic
+├── client/                # React frontend application
+│   ├── src/
+│   │   ├── App.jsx       # Main React component
+│   │   ├── App.css       # Styling
+│   │   └── main.jsx      # React entry point
+│   ├── vite.config.js    # Vite configuration (host: 0.0.0.0)
+│   └── package.json      # Client dependencies
+├── package.json          # Root package with run scripts
+├── README.md            # User documentation
+└── replit.md           # This file
 ```
 
 ## Running the Project
-The program compiles and runs through the configured workflow:
+The application runs with a single command:
 ```bash
-gcc railway_reservation.c -o railway_reservation && ./railway_reservation
+npm run dev
 ```
 
+This starts:
+- Backend server on port 3000 (API endpoints)
+- Frontend development server on port 5000 (user interface)
+
+Both run concurrently using the `concurrently` package.
+
+## Key Technologies
+- **Runtime**: Node.js 20
+- **Backend**: Express.js, CORS
+- **Frontend**: React, Vite
+- **Build Tool**: Vite (configured for host 0.0.0.0:5000)
+- **Dev Tools**: Concurrently for parallel processes
+
 ## User Preferences
-- Stack: C programming (console-based)
-- Focus: DSA implementation and demonstration
-- Interface: Menu-driven console application
+- Stack: Fullstack JavaScript (React + Express)
+- Focus: DSA implementation with modern web GUI
+- Interface: Web-based with responsive design
+- Architecture: Client-server with RESTful API
+
+## DSA Learning Points
+This project demonstrates:
+1. Linked list implementation in JavaScript
+2. Array-based data storage and manipulation
+3. Linear search algorithms
+4. Dynamic data structure operations
+5. State management in web applications
+6. RESTful API design with data structures
